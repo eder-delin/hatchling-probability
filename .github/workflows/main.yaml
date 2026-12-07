@@ -10,7 +10,6 @@ jobs:
         with:
           fetch-depth: 0
       - run:  mkdir -p ~/.ssh
-      - run:  chmod 660 ~/.ssh
       - run:  echo ${{ secrets.SSH_TEST }} > ~/.ssh/id_ed25519
       - run:  export GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -l ${{ vars.INPUT_SSH_USERNAME }}"
       - run:  export
