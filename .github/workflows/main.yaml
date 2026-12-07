@@ -11,11 +11,11 @@ jobs:
           fetch-depth: 0
       - run:  mkdir -p ~/.ssh
       - run:  echo ${{ secrets.SSH_TEST }} > ~/.ssh/id_ed25519
-      - run:  export GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -l ${{ vars.INPUT_SSH_USERNAME }}"
+      #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -l ${{ vars.INPUT_SSH_USERNAME }}"
       - run:  git remote add mirror "${{ vars.TARGET_REPO }}"
-      - run:  ls -la ~
-      - run:  ssh -i ~/.ssh/id_ed25519 -T git@gitlab.desy.de -v
-      - run:  git push --tags --force --prune mirror "refs/remotes/origin/*:refs/heads/*"
+      - run:  ls -la ~/.ssh
+      - run:  GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -T git@gitlab.desy.de -v"
+      #- run:  git push --tags --force --prune mirror "refs/remotes/origin/*:refs/heads/*"
       # - uses: pixta-dev/repository-mirroring-action@v1
       #   with:
       #     target_repo_url:
