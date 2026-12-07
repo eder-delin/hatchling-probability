@@ -13,7 +13,5 @@ jobs:
         with:
           target_repo_url:
             git@gitlab.desy.de:rachel.wolf/test.git
-          ssh_username:
-            ${{ secrets.ACCESS_USER }}
           ssh_private_key:                              # <-- use 'secrets' to pass credential information.
-            ${{ secrets.ACCESS_TOKEN }}
+            ${{ secrets.SSH_TEST }}
