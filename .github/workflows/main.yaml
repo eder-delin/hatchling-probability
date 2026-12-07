@@ -13,7 +13,7 @@ jobs:
       - run:  echo ${{ secrets.SSH_TEST }} > ~/.ssh/id_ed25519
       #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -l ${{ vars.INPUT_SSH_USERNAME }}"
       - run:  git remote add gitlab --mirror=push "${{ vars.TARGET_REPO }}"
-      - run:  echo "ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no" > $GIT_SSH_COMMAND
+      - run:  echo "ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no" >> $GIT_SSH_COMMAND
       - run:  export
       #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -T git@gitlab.desy.de"
       #- run:  sshpass -p"${{ secrets.ACCESS_TOKEN }}" 
