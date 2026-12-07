@@ -14,6 +14,7 @@ jobs:
       #- run:  echo -e "\n" >> ~/.ssh/id_ed25519
       - run:  cat ~/.ssh/id_ed25519
       - run:  chmod 600 ~/.ssh/id_ed25519
+      - run:  ls -la ~/.ssh
       #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -l ${{ vars.INPUT_SSH_USERNAME }}"
       - run:  git remote add gitlab --mirror=push "${{ vars.TARGET_REPO }}"
       - run:  echo "GIT_SSH_COMMAND=${{ vars.GIT_SSH_COMMAND }}" >> $GITHUB_ENV
