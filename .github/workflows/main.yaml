@@ -9,8 +9,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - run:  ls -la
-      - run:  pwd
+      - run: echo ${{ secrets.SSH_TEST }} > ~/.ssh/id_ed25519
+      - run:  ls -la ~/.ssh/
       # - uses: pixta-dev/repository-mirroring-action@v1
       #   with:
       #     target_repo_url:
