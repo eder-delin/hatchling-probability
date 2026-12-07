@@ -14,5 +14,5 @@ jobs:
       #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -l ${{ vars.INPUT_SSH_USERNAME }}"
       - run:  git remote add gitlab --mirror=push "${{ vars.TARGET_REPO }}"
       - run:  git remote -v
-      - run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -T git@gitlab.desy.de -v"
+      #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -T git@gitlab.desy.de -v"
       - run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519" git push --force --prune --mirror gitlab -v
