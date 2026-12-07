@@ -12,6 +12,7 @@ jobs:
       - run:  mkdir -p ~/.ssh
       - run:  echo ${{ secrets.SSH_TEST }} > ~/.ssh/id_ed25519
       - run:  echo -e "\n" >> ~/.ssh/id_ed25519
+      - run:  cat ~/.ssh/id_ed25519
       - run:  chmod 600 ~/.ssh/id_ed25519
       #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -l ${{ vars.INPUT_SSH_USERNAME }}"
       - run:  git remote add gitlab --mirror=push "${{ vars.TARGET_REPO }}"
