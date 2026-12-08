@@ -6,10 +6,9 @@ jobs:
   to_gitlab:
     runs-on: ubuntu-latest
     steps:                                              # <-- must use actions/checkout before mirroring!
-      #- uses: actions/checkout@v7
-      #  with:
-      #    fetch-depth: 0
-      - run:  
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - run:  mkdir -p ~/.ssh
       - run:  echo "-----BEGIN OPENSSH PRIVATE KEY-----" > ~/.ssh/id_ed25519
       #- run:  echo -e "\n" >> ~/.ssh/id_ed25519
