@@ -10,7 +10,6 @@ jobs:
         with:
           fetch-depth: 0
       - run:  git show-ref
-      - run:  cat .git/config
       - run:  mkdir -p ~/.ssh
       - run:  echo "-----BEGIN OPENSSH PRIVATE KEY-----" > ~/.ssh/id_ed25519
       #- run:  echo -e "\n" >> ~/.ssh/id_ed25519
@@ -22,6 +21,7 @@ jobs:
       - run:  chmod 600 ~/.ssh/id_ed25519
       #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no -l ${{ vars.INPUT_SSH_USERNAME }}"
       - run:  git remote add gitlab --mirror=push "${{ vars.TARGET_REPO }}"
+      - run:  cat .git/config
       - run:  echo "GIT_SSH_COMMAND=${{ vars.GIT_SSH_COMMAND }}" >> $GITHUB_ENV
       #- run:  GIT_SSH_COMMAND="ssh -v -i ~/.ssh/id_ed25519 -T git@gitlab.desy.de"
       #- run:  sshpass -p"${{ secrets.ACCESS_TOKEN }}" 
