@@ -10,6 +10,7 @@ jobs:
         with:
           fetch-depth: 0
       - run:  git show-ref
+      - run:  cat .git/config
       - run:  mkdir -p ~/.ssh
       - run:  echo "-----BEGIN OPENSSH PRIVATE KEY-----" > ~/.ssh/id_ed25519
       #- run:  echo -e "\n" >> ~/.ssh/id_ed25519
