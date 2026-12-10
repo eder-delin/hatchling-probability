@@ -12,7 +12,7 @@ jobs:
       - run:  mkdir -p ~/.ssh
       - run:  echo "-----BEGIN OPENSSH PRIVATE KEY-----" > ~/.ssh/id_ed25519
       #- run:  echo -e "\n" >> ~/.ssh/id_ed25519
-      - run:  echo ${{ secrets.SSH_AGAIN }} >> ~/.ssh/id_ed25519
+      - run:  echo ${{ secrets.SSH_TEST }} >> ~/.ssh/id_ed25519
       #- run:  echo -e "\n" >> ~/.ssh/id_ed25519
       - run: echo "-----END OPENSSH PRIVATE KEY-----" >> ~/.ssh/id_ed25519
       - run:  echo -e "\n" >> ~/.ssh/id_ed25519
